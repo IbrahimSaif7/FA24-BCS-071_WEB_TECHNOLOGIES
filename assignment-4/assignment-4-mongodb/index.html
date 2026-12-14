@@ -29,7 +29,9 @@
 
     <header class="site-header">
       <nav class="navbar navbar-expand p-0 d-block" aria-label="Main">
+        <!-- Bootstrap navbar-expand is used to make the navbar responsive and collapsible on smaller screens, padding is 0, display = block -->
         <div class="header-pill">
+          <!-- header-pill is a custom class used to style the header -->
           <a class="brand navbar-brand" href="index.html">allbirds</a>
 
           <input
@@ -38,6 +40,7 @@
             class="nav-toggle"
             aria-label="Toggle menu"
           />
+          <!-- nav-toggle is a custom class used to style the BURGER ICON that toggles the navigation menu on smaller screens -->
           <label for="nav-toggle" class="nav-burger" aria-hidden="true">
             <svg
               width="22"
@@ -53,8 +56,11 @@
           </label>
 
           <ul class="main-nav navbar-nav flex-row">
+            <!-- navbar-nav is a Bootstrap class used to style the navigation menu, flex-row is a Bootstrap class used to display the navigation menu items in a row -->
             <li class="nav-item">
+              <!-- nav-item is a Bootstrap class used to style the navigation menu items -->
               <a class="nav-link" href="index.html">New Arrivals</a>
+              <!-- nav-link is a Bootstrap class used to style the navigation menu links -->
             </li>
             <li class="nav-item">
               <a class="nav-link" href="index.html">Shop All</a>
@@ -222,6 +228,7 @@
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
               <span class="cart-count cart-badge" id="cart-count">0</span>
+              <!-- id="cart-count" is used to update the cart count dynamically using JavaScript -->
             </a>
           </div>
         </div>
@@ -229,19 +236,24 @@
     </header>
 
     <main class="page-pad pt-2">
+      <!-- pt-2 is a Bootstrap class used to add padding-top to the main content area -->
       <section class="hero" aria-label="Featured collection">
         <div class="hero-copy">
           <span class="mono">All new Dasher NZ collection</span>
           <h1>Wildly Comfortable. Super Natural.</h1>
           <div class="d-flex flex-wrap gap-2">
+            <!-- d-flex is a Bootstrap class used to display the buttons in a flex container, flex-wrap is a Bootstrap class used to wrap the buttons to the next line if they exceed the width of the container, gap-2 is a Bootstrap class used to add spacing between the buttons -->
             <a class="btn btn-pill btn-white" href="index.html">Shop Men</a>
+            <!-- btn is a Bootstrap class used to style the buttons, btn-pill is a custom class used to style the buttons with rounded corners, btn-white is a custom class used to style the buttons with a white background -->
             <a class="btn btn-pill btn-white" href="index.html">Shop Women</a>
           </div>
         </div>
       </section>
 
       <section class="mt-3" aria-label="Shop by category">
+        <!-- mt-3 is a Bootstrap class used to add margin-top to the section -->
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <!-- row is a Bootstrap class used to create a grid layout, row-cols-1 is a Bootstrap class used to display one column on extra small screens, row-cols-sm-2 is a Bootstrap class used to display two columns on small screens, row-cols-lg-4 is a Bootstrap class used to display four columns on large screens, g-3 is a Bootstrap class used to add spacing between the columns -->
           <div class="col">
             <a class="tile" href="#best-sellers" style="background: #5f7388">
               <img
@@ -294,19 +306,30 @@
       </section>
 
       <section id="best-sellers" class="mt-5 pt-3" aria-labelledby="bs">
+        <!-- mt-5 is a Bootstrap class used to add margin-top to the section, pt-3 is a Bootstrap class used to add padding-top to the section -->
         <div
           class="d-flex justify-content-between align-items-center mb-4 px-1"
         >
+          <!-- d-flex is a Bootstrap class used to display the elements in a flex container, justify-content-between is a Bootstrap class used to space the elements evenly, align-items-center is a Bootstrap class used to vertically center the elements, mb-4 is a Bootstrap class used to add margin-bottom to the section, px-1 is a Bootstrap class used to add padding-left and padding-right to the section -->
           <h2 id="bs" class="section-title">Best Sellers</h2>
           <a class="btn btn-pill btn-line btn-sm" href="index.html">Shop All</a>
+          <!-- btn is a Bootstrap class used to style the button, btn-pill is a custom class used to style the button with rounded corners, btn-line is a custom class used to style the button with a border, btn-sm is a Bootstrap class used to style the button with a smaller size -->
         </div>
-        <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" aria-live="polite">
+        <div
+          id="product-grid"
+          class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"
+          aria-live="polite"
+        >
+          <!-- row is a Bootstrap class used to create a grid layout, row-cols-1 is a Bootstrap class used to display one column on extra small screens, row-cols-sm-2 is a Bootstrap class used to display two columns on small screens, row-cols-lg-4 is a Bootstrap class used to display four columns on large screens, g-3 is a Bootstrap class used to add spacing between the columns, aria-live="polite" is an ARIA attribute used to announce changes in the content of the section to assistive technologies -->
+          <!-- id="product-grid" is used to dynamically populate the product grid using JavaScript -->
+
           <p class="col-12">Loading products...</p>
         </div>
       </section>
 
       <section class="mt-5" aria-label="Featured stories">
         <div class="row row-cols-1 row-cols-md-3 g-3">
+          <!-- row is a Bootstrap class used to create a grid layout, row-cols-1 is a Bootstrap class used to display one column on extra small screens, row-cols-md-3 is a Bootstrap class used to display three columns on medium screens, g-3 is a Bootstrap class used to add spacing between the columns -->
           <div class="col">
             <a
               class="photo-tile"
@@ -343,16 +366,21 @@
 
     <footer class="site-footer">
       <div class="container-fluid px-3 px-lg-5">
+        <!-- container-fluid is a Bootstrap class used to create a full-width container, px-3 is a Bootstrap class used to add padding-left and padding-right to the container on extra small screens, px-lg-5 is a Bootstrap class used to add padding-left and padding-right to the container on large screens -->
         <div class="row g-5">
+          <!-- row is a Bootstrap class used to create a grid layout, g-5 is a Bootstrap class used to add spacing between the columns -->
           <div class="col-12 col-lg-5">
+            <!-- col-12 is a Bootstrap class used to display one column on extra small screens, col-lg-5 is a Bootstrap class used to display five columns on large screens -->
             <h2>Subscribe to our emails</h2>
             <form class="email-pill" action="#">
               <label for="email" class="visually-hidden">Email address</label>
+              <!-- visually-hidden is a Bootstrap class used to hide the label visually but keep it accessible to screen readers -->
               <input id="email" type="email" placeholder="Email Address" />
               <button type="button">SIGN UP</button>
             </form>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
+            <!-- col-6 is a Bootstrap class used to display two columns on extra small screens, col-md-4 is a Bootstrap class used to display four columns on medium screens, col-lg-2 is a Bootstrap class used to display two columns on large screens -->
             <h2>Help</h2>
             <ul>
               <li><a href="#">help@allbirds.com</a></li>
@@ -361,6 +389,7 @@
             </ul>
           </div>
           <div class="col-6 col-md-4 col-lg-2">
+            <!-- col-6 is a Bootstrap class used to display two columns on extra small screens, col-md-4 is a Bootstrap class used to display four columns on medium screens, col-lg-2 is a Bootstrap class used to display two columns on large screens -->
             <h2>Shop</h2>
             <ul>
               <li><a href="index.html">Men's Shoes</a></li>
@@ -370,6 +399,7 @@
             </ul>
           </div>
           <div class="col-12 col-md-4 col-lg-3">
+            <!-- col-12 is a Bootstrap class used to display one column on extra small screens, col-md-4 is a Bootstrap class used to display four columns on medium screens, col-lg-3 is a Bootstrap class used to display three columns on large screens -->
             <h2>Company</h2>
             <div class="row">
               <ul class="col-6">
@@ -397,9 +427,11 @@
             font-weight: 500;
           "
         >
+          <!-- mt-5 is a Bootstrap class used to add margin-top to the heading -->
           Follow the flock
         </h2>
         <div class="social mt-3">
+          <!--  mt-3 is a Bootstrap class used to add margin-top to the social media links -->
           <a href="#" aria-label="Instagram">IG</a
           ><a href="#" aria-label="Pinterest">P</a
           ><a href="#" aria-label="Facebook">f</a
@@ -409,6 +441,7 @@
         <div
           class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-1"
         >
+          <!--d-flex is a Bootstrap class used to display the elements in a flex container, flex-column is a Bootstrap class used to display the elements in a column on extra small screens, flex-md-row is a Bootstrap class used to display the elements in a row on medium screens, justify-content-between is a Bootstrap class used to space the elements evenly, gap-1 is a Bootstrap class used to add spacing between the elements -->
           <span
             >&copy; 2026 Student project modeled on allbirds.com. Not affiliated
             with Allbirds.</span

@@ -1,4 +1,4 @@
-"""Insert the eight existing Assignment 3 products into MongoDB."""
+"""Insert the eight existing products into MongoDB."""
 from database import initialize_database, products_collection, close_database
 
 PRODUCTS = [
@@ -12,12 +12,12 @@ PRODUCTS = [
     {"id": 8, "name": "Men's Wool Runner NZ", "color": "Dark Grey", "price": 110, "image": "images/shoe8.png", "badge": "", "description": "A soft wool runner in Dark Grey."},
 ]
 
-if __name__ == "__main__":
+if __name__ == "__main__": #if the script is run directly 
     try:
         initialize_database()
         inserted = 0
         for product in PRODUCTS:
-            result = products_collection.update_one({"id": product["id"]},
+            result = products_collection.update_one({"id": product["id"]}, #updates the product document in the products collection with the matching ID, or inserts a new document if no match is found
                                                     {"$setOnInsert": product}, upsert=True)
             if result.upserted_id is not None:
                 inserted += 1

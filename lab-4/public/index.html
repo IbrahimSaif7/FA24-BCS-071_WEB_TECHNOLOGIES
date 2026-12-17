@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    li { display: flex; justify-content: space-between; padding: 8px 0;
+         border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h2>Product List</h2>
+  <p id="status">Loading...</p>
+  <ul id="list"></ul>
+
+  <script>
+    const status = document.getElementById('status');
+    const list = document.getElementById('list');
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('/api/products');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const products = await response.json();
+
+        products.forEach(product => {
+          const item = document.createElement('li');
+          const name = document.createElement('span');
+          const price = document.createElement('span');
+          name.textContent = product.name;
+          price.textContent = `Rs. ${product.price.toLocaleString('en-US')}`;
+          item.append(name, price);
+          list.appendChild(item);
+        });
+        status.textContent = `${products.length} products loaded`;
+      } catch (error) {
+        status.textContent = `Could not load products: ${error.message}`;
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>

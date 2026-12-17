@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Product Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 360px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; }
+    li { padding: 4px 0; }
+  </style>
+</head>
+<body>
+  <h2>Product Search</h2>
+  <input type="text" id="search" placeholder="Type to search..." aria-label="Search products">
+  <ul id="list"></ul>
+  <p id="empty" hidden>No products found.</p>
+
+  <script>
+    const products = [
+      'Laptop', 'Wireless Mouse', 'Keyboard', 'Monitor', 'Headphones',
+      'Webcam', 'USB Cable', 'Phone Charger', 'Smart Watch', 'Bluetooth Speaker'
+    ];
+
+    const search = document.getElementById('search');
+    const list = document.getElementById('list');
+    const empty = document.getElementById('empty');
+
+    function render(items) {
+      list.innerHTML = '';
+      items.forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        list.appendChild(li);
+      });
+      empty.hidden = items.length > 0;
+    }
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      render(products.filter(p => p.toLowerCase().includes(query)));
+    });
+
+    render(products);
+  </script>
+</body>
+</html>

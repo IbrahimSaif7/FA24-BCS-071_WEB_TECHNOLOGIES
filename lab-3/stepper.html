@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantity Stepper</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; flex-direction: column;
+           align-items: center; padding-top: 40px; }
+    .stepper { display: flex; align-items: center; gap: 16px; }
+    button { width: 44px; height: 44px; font-size: 22px; cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.4; }
+    #quantity { min-width: 40px; text-align: center; font-size: 24px; }
+  </style>
+</head>
+<body>
+  <h2>Quantity Stepper</h2>
+  <div class="stepper">
+    <button id="minus" aria-label="Decrease quantity" disabled>−</button>
+    <span id="quantity" aria-live="polite">1</span>
+    <button id="plus" aria-label="Increase quantity">+</button>
+  </div>
+
+  <script>
+    const minus = document.getElementById('minus');
+    const plus = document.getElementById('plus');
+    const output = document.getElementById('quantity');
+    let quantity = 1;
+
+    function render() {
+      output.textContent = quantity;
+      minus.disabled = quantity === 1;
+    }
+
+    plus.addEventListener('click', () => {
+      quantity++;
+      render();
+    });
+
+    minus.addEventListener('click', () => {
+      quantity = Math.max(1, quantity - 1);
+      render();
+    });
+  </script>
+</body>
+</html>

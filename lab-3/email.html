@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Validator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 360px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; }
+    .valid { color: green; }
+    .invalid { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Email Validation</h2>
+  <input type="text" id="email" placeholder="you@example.com" aria-label="Email address">
+  <p id="message" aria-live="polite"></p>
+
+  <script>
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+
+    // local part @ domain labels . top-level domain (2+ letters)
+    const pattern =
+      /^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+
+    email.addEventListener('input', () => {
+      const value = email.value.trim();
+
+      if (value === '') {
+        message.textContent = '';
+        message.className = '';
+      } else if (pattern.test(value)) {
+        message.textContent = '✔ Valid email address';
+        message.className = 'valid';
+      } else {
+        message.textContent = '✖ Please enter a valid email address';
+        message.className = 'invalid';
+      }
+    });
+  </script>
+</body>
+</html>

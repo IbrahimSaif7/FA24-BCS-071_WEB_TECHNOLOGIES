@@ -829,10 +829,3 @@ img.shoe {
   .cart-controls { grid-column: 1 / -1; justify-content: flex-start; }
   .cart-summary { max-width: none; }
 }
-
-/* Assignment 4 account pages */
-.auth-form { max-width: 34rem; display: grid; gap: .55rem; }
-.auth-form label { font-weight: 700; margin-top: .45rem; }
-.auth-form input { width: 100%; padding: .65rem .8rem; border: 1px solid #cfc8bb; border-radius: .6rem; font: inherit; }
-.auth-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.auth-form .btn-submit { margin-top: .5rem; }

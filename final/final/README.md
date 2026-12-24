@@ -11,7 +11,7 @@ N = 71, P = 9, S = 7, L = 7
 5. `npm start`
 
 ## Routes
-- `GET /` home page
+- `GET /` product list; query: `q`, `category`, `sort`, `page`
 - `GET /products/:id` product page (styled 404 for a bad or unknown ID)
 - Any other URL: styled 404 page
 

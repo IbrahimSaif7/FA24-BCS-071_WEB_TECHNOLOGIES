@@ -71,8 +71,32 @@
           <h2 id="bs" class="section-title">Best Sellers</h2>
           <a class="btn btn-pill btn-line btn-sm" href="/">Shop All</a>
         </div>
+        <form class="row g-2 mb-3" method="get" action="/#best-sellers">
+          <div class="col-12 col-md-5">
+            <input type="search" class="form-control" name="q" value="<%= q %>" placeholder="Search products" aria-label="Search products" />
+          </div>
+          <div class="col-6 col-md-3">
+            <select class="form-select" name="category" aria-label="Category">
+              <option value="">All categories</option>
+              <% categories.forEach(c => { %>
+              <option value="<%= c %>" <%= c === category ? "selected" : "" %>><%= c %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <select class="form-select" name="sort" aria-label="Sort">
+              <option value="newest" <%= sort === "newest" ? "selected" : "" %>>Newest</option>
+              <option value="price_asc" <%= sort === "price_asc" ? "selected" : "" %>>Price: low to high</option>
+              <option value="price_desc" <%= sort === "price_desc" ? "selected" : "" %>>Price: high to low</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2">
+            <button type="submit" class="btn btn-pill btn-dark-pill w-100">Search</button>
+          </div>
+        </form>
+        <p class="text-secondary">Showing <%= products.length %> of <%= total %> products</p>
         <% if (products.length === 0) { %>
-        <p class="text-center text-secondary py-5">No products available</p>
+        <p class="text-center text-secondary py-5"><%= allCount === 0 ? "No products available" : "No products match your search" %></p>
         <% } else { %>
         <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" aria-live="polite">
           <% products.forEach(product => { %>
@@ -83,11 +107,24 @@
               <h3 class="product-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
               <p class="product-color"><%= product.color %></p>
               <p class="price">$<%= product.price.toFixed(2) %></p>
+              <% if (product.stock === 0) { %><p class="text-danger fw-bold small">Out of stock</p>
+              <% } else if (product.stock < lowStock) { %><p class="text-warning-emphasis fw-bold small">Low stock</p><% } %>
               <button type="button" class="btn btn-pill btn-dark-pill w-100">Add to Cart</button>
             </article>
           </div>
           <% }) %>
         </div>
+        <% } %>
+        <% if (total > 0) { %>
+        <nav aria-label="Product pages" class="mt-4">
+          <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item <%= page === 1 ? "disabled" : "" %>"><a class="page-link text-dark" href="<%= pageUrl(Math.max(1, page - 1)) %>">Previous</a></li>
+            <% for (let n = 1; n <= totalPages; n++) { %>
+            <li class="page-item <%= n === page ? "active" : "" %>"><a class="page-link <%= n === page ? "bg-dark border-dark text-white" : "text-dark" %>" href="<%= pageUrl(n) %>" <%- n === page ? 'aria-current="page"' : "" %>><%= n %></a></li>
+            <% } %>
+            <li class="page-item <%= page === totalPages ? "disabled" : "" %>"><a class="page-link text-dark" href="<%= pageUrl(Math.min(totalPages, page + 1)) %>">Next</a></li>
+          </ul>
+        </nav>
         <% } %>
       </section>
 

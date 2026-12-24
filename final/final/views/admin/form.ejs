@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+    <main class="page-pad pt-4 pb-5">
+      <%- include('../partials/admin-bar') %>
+      <div class="mx-auto" style="max-width: 36rem">
+        <h1 class="section-title mb-3"><%= heading %></h1>
+        <% if (errors.length) { %>
+        <div class="alert alert-danger" role="alert">
+          <% errors.forEach(message => { %><div><%= message %></div><% }) %>
+        </div>
+        <% } %>
+        <form method="post" action="<%= action %>" novalidate>
+          <% [["name", "Name", "text"], ["price", "Price", "number"], ["stock", "Stock", "number"], ["color", "Color", "text"], ["image", "Image path (e.g. images/shoe.png)", "text"]].forEach(([field, label, type]) => { %>
+          <label class="form-label fw-bold" for="<%= field %>"><%= label %></label>
+          <input class="form-control mb-3" type="<%= type %>" id="<%= field %>" name="<%= field %>" value="<%= values[field] ?? '' %>" />
+          <% }) %>
+          <label class="form-label fw-bold" for="category">Category</label>
+          <select class="form-select mb-3" id="category" name="category">
+            <option value="">Choose a category</option>
+            <% categories.forEach(c => { %>
+            <option value="<%= c %>" <%= c === values.category ? "selected" : "" %>><%= c %></option>
+            <% }) %>
+          </select>
+          <label class="form-label fw-bold" for="description">Description</label>
+          <textarea class="form-control mb-3" id="description" name="description" rows="3"><%= values.description ?? '' %></textarea>
+          <button type="submit" class="btn btn-pill btn-dark-pill">Save</button>
+          <a class="btn btn-pill btn-line" href="/admin/products">Cancel</a>
+        </form>
+      </div>
+    </main>
+    <%- include('../partials/footer') %>

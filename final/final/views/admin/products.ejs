@@ -1,11 +1,35 @@
 <%- include('../partials/header') %>
     <main class="page-pad pt-4 pb-5">
       <%- include('../partials/admin-bar') %>
-      <h1 class="section-title mb-3">Admin products</h1>
-      <ul class="list-group">
-        <% products.forEach(product => { %>
-        <li class="list-group-item"><%= product.name %></li>
-        <% }) %>
-      </ul>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="section-title">Admin products</h1>
+        <a class="btn btn-pill btn-dark-pill" href="/admin/products/new">Add product</a>
+      </div>
+      <% if (success) { %><div class="alert alert-success" role="alert"><%= success %></div><% } %>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <% products.forEach(product => { %>
+            <tr>
+              <td><%= product.name %></td>
+              <td><%= product.category %></td>
+              <td>$<%= product.price.toFixed(2) %></td>
+              <td><%= product.stock %></td>
+              <td>
+                <div class="d-flex gap-2">
+                  <a class="btn btn-pill btn-line btn-sm" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                  <form method="post" action="/admin/products/<%= product._id %>/delete">
+                    <button type="submit" class="btn btn-pill btn-dark-pill btn-sm">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
     </main>
     <%- include('../partials/footer') %>

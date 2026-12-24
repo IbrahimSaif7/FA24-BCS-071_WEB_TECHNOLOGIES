@@ -5,8 +5,10 @@ N = 71, P = 9, S = 7, L = 7
 
 ## Run
 1. Copy `.env.example` to `.env`
-2. `npm install`
-3. `npm start`
+2. Set `MONGO_URI` in `.env` (required), `PORT` (optional)
+3. `npm install`
+4. `npm run seed`
+5. `npm start`
 
 ## Routes
 - `GET /` home page

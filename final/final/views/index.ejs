@@ -1,0 +1,125 @@
+<%- include('partials/header') %>
+    <main class="page-pad pt-2">
+      <section class="hero" aria-label="Featured collection">
+        <div class="hero-copy">
+          <span class="mono">All new Dasher NZ collection</span>
+          <h1>Wildly Comfortable. Super Natural.</h1>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-pill btn-white" href="/">Shop Men</a>
+            <a class="btn btn-pill btn-white" href="/">Shop Women</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-3" aria-label="Shop by category">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <div class="col">
+            <a class="tile" href="#best-sellers" style="background: #5f7388">
+              <img
+                class="shoe"
+                src="/images/shoe.png"
+                alt="New Arrivals collection"
+                loading="lazy"
+              />
+              <span class="tile-label">New Arrivals</span>
+            </a>
+          </div>
+          <div class="col">
+            <a
+              class="tile tile-arch"
+              href="#best-sellers"
+              style="background: #574b49"
+            >
+              <img
+                class="shoe"
+                src="/images/shoe.png"
+                alt="Shop Men collection"
+                loading="lazy"
+              />
+              <span class="tile-label">Shop Men</span>
+            </a>
+          </div>
+          <div class="col">
+            <a class="tile" href="#best-sellers" style="background: #8f6d67">
+              <img
+                class="shoe"
+                src="/images/shoe.png"
+                alt="Women's collection"
+                loading="lazy"
+              />
+              <span class="tile-label">Women's</span>
+            </a>
+          </div>
+          <div class="col">
+            <a class="tile" href="#best-sellers" style="background: #838b7c">
+              <img
+                class="shoe"
+                src="/images/shoe.png"
+                alt="Best Sellers collection"
+                loading="lazy"
+              />
+              <span class="tile-label">Best Sellers</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="best-sellers" class="mt-5 pt-3" aria-labelledby="bs">
+        <div
+          class="d-flex justify-content-between align-items-center mb-4 px-1"
+        >
+          <h2 id="bs" class="section-title">Best Sellers</h2>
+          <a class="btn btn-pill btn-line btn-sm" href="/">Shop All</a>
+        </div>
+        <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" aria-live="polite">
+          <% products.forEach(product => { %>
+          <div class="col">
+            <article class="product-card">
+              <% if (product.badge) { %><span class="pill-new"><%= product.badge %></span><% } else { %><span class="pill-new spacer" aria-hidden="true">NEW</span><% } %>
+              <a class="art" href="/products/<%= product.id %>"><img class="shoe" src="/<%= product.image %>" alt="<%= product.name %>" loading="lazy" /></a>
+              <h3 class="product-name"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+              <p class="product-color"><%= product.color %></p>
+              <p class="price">$<%= product.price.toFixed(2) %></p>
+              <button type="button" class="btn btn-pill btn-dark-pill w-100">Add to Cart</button>
+            </article>
+          </div>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="mt-5" aria-label="Featured stories">
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <a
+              class="photo-tile"
+              href="/"
+              style="
+                background-image: url(&quot;https://picsum.photos/seed/summer-slides/800/1000&quot;);
+              "
+              ><span>Summer Travel Essentials</span></a
+            >
+          </div>
+          <div class="col">
+            <a
+              class="photo-tile"
+              href="/"
+              style="
+                background-image: url(&quot;https://picsum.photos/seed/new-arrivals-swing/800/1000&quot;);
+              "
+              ><span>New Arrivals</span></a
+            >
+          </div>
+          <div class="col">
+            <a
+              class="photo-tile"
+              href="/"
+              style="
+                background-image: url(&quot;https://picsum.photos/seed/fresh-colors/800/1000&quot;);
+              "
+              ><span>Fresh Colors For Summer</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <%- include('partials/footer') %>

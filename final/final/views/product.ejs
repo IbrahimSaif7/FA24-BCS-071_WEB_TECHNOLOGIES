@@ -3,7 +3,7 @@
       <nav aria-label="breadcrumb" class="px-2">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="/">Home</a></li>
-          <li class="breadcrumb-item"><a href="/">Men's Shoes</a></li>
+          <li class="breadcrumb-item"><a href="/"><%= product.category %></a></li>
           <li class="breadcrumb-item active" aria-current="page">
             <%= product.name %>
           </li>
@@ -76,6 +76,10 @@
             </p>
             <h1 class="pdp-title mb-1"><%= product.name %></h1>
             <p class="fs-5 fw-semibold mb-3">$<%= product.price.toFixed(2) %></p>
+            <p class="mb-1">Category: <%= product.category %></p>
+            <p class="fw-bold <%= product.stock > 0 ? 'text-success' : 'text-danger' %>">
+              <%= product.stock > 0 ? "In stock" : "Out of stock" %>
+            </p>
             <p class="text-secondary">
               <%= product.description %>
             </p>
@@ -302,7 +306,7 @@
               <button
                 type="button"
                 id="detail-add-to-cart"
-                data-product-id="<%= product.id %>"
+                data-product-id="<%= product._id %>"
                 class="btn btn-pill btn-dark-pill w-100 py-3"
               >
                 Add to Cart

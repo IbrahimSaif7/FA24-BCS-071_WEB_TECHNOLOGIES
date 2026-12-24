@@ -71,13 +71,16 @@
           <h2 id="bs" class="section-title">Best Sellers</h2>
           <a class="btn btn-pill btn-line btn-sm" href="/">Shop All</a>
         </div>
+        <% if (products.length === 0) { %>
+        <p class="text-center text-secondary py-5">No products available</p>
+        <% } else { %>
         <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" aria-live="polite">
           <% products.forEach(product => { %>
           <div class="col">
             <article class="product-card">
               <% if (product.badge) { %><span class="pill-new"><%= product.badge %></span><% } else { %><span class="pill-new spacer" aria-hidden="true">NEW</span><% } %>
-              <a class="art" href="/products/<%= product.id %>"><img class="shoe" src="/<%= product.image %>" alt="<%= product.name %>" loading="lazy" /></a>
-              <h3 class="product-name"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+              <a class="art" href="/products/<%= product._id %>"><img class="shoe" src="/<%= product.image %>" alt="<%= product.name %>" loading="lazy" /></a>
+              <h3 class="product-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
               <p class="product-color"><%= product.color %></p>
               <p class="price">$<%= product.price.toFixed(2) %></p>
               <button type="button" class="btn btn-pill btn-dark-pill w-100">Add to Cart</button>
@@ -85,6 +88,7 @@
           </div>
           <% }) %>
         </div>
+        <% } %>
       </section>
 
       <section class="mt-5" aria-label="Featured stories">

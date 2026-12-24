@@ -2,8 +2,7 @@ require("dotenv").config();
 const path = require("path");
 const express = require("express");
 const connectDB = require("./config/db");
-// Temporary data source; replaced by MongoDB in Task 3
-const products = require("./data/products.json");
+const productRoutes = require("./routes/products");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,14 +11,22 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/", (req, res) => {
-  res.render("index", { title: "Allbirds clone | Home", products });
+app.use("/", productRoutes);
+
+// Catch-all for unknown URLs
+app.use((req, res) => {
+  res.status(404).render("404", {
+    title: "Page not found",
+    heading: "Page not found",
+    message: "There is nothing at this address.",
+  });
 });
 
-app.get("/products/:id", (req, res) => {
-  const product = products.find((p) => p.id === req.params.id);
-  if (!product) return res.status(404).send("Product not found");
-  res.render("product", { title: `Allbirds clone | ${product.name}`, product });
+// Error handler: four parameters, registered last
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (res.headersSent) return next(err);
+  res.status(500).render("500", { title: "Server error" });
 });
 
 // Start listening only after the database is connected
